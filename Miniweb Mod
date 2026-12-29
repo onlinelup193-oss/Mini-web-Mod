@@ -1,0 +1,21 @@
+name: APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35" >/dev/null || true
+          unzip -q miniWEB*.zip
+          cd miniWEB-0.20.0
+          chmod +x build.sh tools/*.sh
+          ANDROID_SDK_ROOT="$ANDROID_HOME" ./build.sh "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miniWEB
+          path: out/miniWEB.apk
