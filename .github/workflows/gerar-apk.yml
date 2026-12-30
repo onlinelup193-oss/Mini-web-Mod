@@ -1,4 +1,4 @@
-name: Gerar APK
+name: APK
 on: [push, workflow_dispatch]
 jobs:
   apk:
@@ -6,16 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+        with: {distribution: temurin, java-version: 17}
       - run: |
-          unzip -q miniWEB-tv32-gamedeck-v5.zip
-          cd miniWEB-0.20.0
+          if [ ! -f build.sh ] && [ -f mini-web-mod.zip ]; then
+            unzip -qo mini-web-mod.zip
+            cp -rf miniWEB-0.20.0/* .
+          fi
           yes | "$ANDROID_SDK_ROOT"/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0" "platforms;android-35" >/dev/null
           chmod +x build.sh tools/*.sh
           ./build.sh "$PWD/out"
       - uses: actions/upload-artifact@v4
-        with:
-          name: miniWEB-apk
-          path: miniWEB-0.20.0/out/miniWEB.apk
+        with: {name: miniWEB-apk, path: out/miniWEB.apk}
