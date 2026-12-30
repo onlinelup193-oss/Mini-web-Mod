@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Descompactar o projeto
         run: |
-          [ -f mini-web-mod.zip ] || exit 0
+          [ -f mini-web-mod.zip  || exit 0
           unzip -qo mini-web-mod.zip
           rm -rf miniWEB-0.20.0/.github
           cp -a miniWEB-0.20.0/. .
